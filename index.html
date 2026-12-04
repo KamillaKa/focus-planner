@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A calm Pomodoro timer and daily task list." />
+    <title>Focus Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <p class="wordmark">Focus Planner</p>
+    </header>
+
+    <main id="main">
+      <section class="timer-panel" aria-labelledby="timer-heading" data-phase="focus">
+        <h2 id="timer-heading" class="visually-hidden">Pomodoro timer</h2>
+
+        <div class="dial">
+          <svg class="dial-ring" viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="dial-track" cx="50" cy="50" r="46" />
+            <circle class="dial-progress" cx="50" cy="50" r="46" />
+          </svg>
+          <div class="dial-face">
+            <p class="time" id="time" aria-hidden="true">25:00</p>
+            <p class="phase" id="phase">Focus</p>
+          </div>
+        </div>
+
+        <p class="sessions" id="sessions">No focus sessions completed today.</p>
+
+        <div class="timer-controls">
+          <button type="button" class="btn btn-primary" id="start-pause">Start</button>
+          <button type="button" class="btn btn-secondary" id="reset">Reset</button>
+        </div>
+
+        <p class="shortcuts">
+          <kbd>Space</kbd> starts or pauses.
+          <kbd>R</kbd> resets.
+        </p>
+      </section>
+
+      <section class="tasks-panel" aria-labelledby="tasks-heading">
+        <h2 id="tasks-heading">Today’s tasks</h2>
+
+        <form id="add-task-form" class="add-task">
+          <label for="task-input">Add a task</label>
+          <div class="add-task-row">
+            <input
+              id="task-input"
+              name="task"
+              type="text"
+              maxlength="200"
+              autocomplete="off"
+              placeholder="What needs doing?"
+              aria-describedby="task-error"
+            />
+            <button type="submit" class="btn btn-primary">Add</button>
+          </div>
+          <p id="task-error" class="field-error" hidden></p>
+        </form>
+
+        <p id="empty-tasks" class="empty-state">
+          No tasks yet. Add one to keep today on track.
+        </p>
+
+        <ul id="task-list" class="task-list"></ul>
+
+        <button type="button" class="btn btn-ghost" id="clear-completed" hidden>
+          Clear completed
+        </button>
+      </section>
+
+      <section class="settings-panel" aria-labelledby="settings-heading">
+        <h2 id="settings-heading">Timer settings</h2>
+        <p class="settings-lead">Durations are in minutes. Changes apply to the next idle session.</p>
+
+        <form id="settings-form" class="settings-form">
+          <div class="field">
+            <label for="focus-minutes">Focus</label>
+            <input
+              id="focus-minutes"
+              name="focusMinutes"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              spellcheck="false"
+              aria-describedby="focus-minutes-error"
+            />
+            <p id="focus-minutes-error" class="field-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="short-break-minutes">Short break</label>
+            <input
+              id="short-break-minutes"
+              name="shortBreakMinutes"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              spellcheck="false"
+              aria-describedby="short-break-minutes-error"
+            />
+            <p id="short-break-minutes-error" class="field-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="long-break-minutes">Long break</label>
+            <input
+              id="long-break-minutes"
+              name="longBreakMinutes"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              spellcheck="false"
+              aria-describedby="long-break-minutes-error"
+            />
+            <p id="long-break-minutes-error" class="field-error" hidden></p>
+          </div>
+
+          <div class="field field-wide">
+            <label for="sessions-until-long">Long break every</label>
+            <div class="suffix-field">
+              <input
+                id="sessions-until-long"
+                name="sessionsUntilLongBreak"
+                type="text"
+                inputmode="numeric"
+                autocomplete="off"
+                spellcheck="false"
+                aria-describedby="sessions-until-long-error sessions-until-long-hint"
+              />
+              <span id="sessions-until-long-hint">focus sessions</span>
+            </div>
+            <p id="sessions-until-long-error" class="field-error" hidden></p>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <div id="timer-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
