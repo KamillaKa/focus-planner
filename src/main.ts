@@ -336,7 +336,12 @@ function renderTimer(): void {
   timeEl.textContent = formatTime(remaining);
   phaseEl.textContent = phaseLabel(timer.phase);
   timerPanel.dataset.phase = timer.phase;
-  startPauseBtn.textContent = timer.status === "running" ? "Pause" : "Start";
+  startPauseBtn.textContent =
+    timer.status === "running"
+      ? "Pause"
+      : timer.status === "paused"
+        ? "Continue"
+        : "Start";
   sessionsEl.textContent = sessionCopy(timer.completedFocusToday);
   document.title = timerTitle(timer, now);
   // Full ring at the start of a phase, emptying as time remains decreases.
