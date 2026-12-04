@@ -1,43 +1,123 @@
 # Focus Planner
 
-A small productivity app that combines a Pomodoro timer with a daily task list. It is a static site built with Vite, TypeScript, HTML and CSS, and it keeps your tasks, timer and preferences in `localStorage`.
+A productivity web application designed to support concentration, time management, and daily task organization. The application combines a customizable Pomodoro timer with a task planner, helping users structure their work sessions and breaks.
+
+## Live Demo
+
+[Try Focus Planner](https://kamillaka.github.io/focus-planner/)
 
 ## Features
 
-- Timestamp-based focus and break timer that stays accurate if a tab is throttled or the page is reloaded mid-session
-- Start, pause and reset, with a long break after every four completed focus sessions (the interval is adjustable)
-- Daily count of completed focus sessions, reset at local midnight
-- Customizable focus, short-break and long-break lengths, with validation
-- Add, complete, edit, delete and clear tasks
-- Keyboard shortcuts: <kbd>Space</kbd> starts or pauses, <kbd>R</kbd> resets (when you are not typing)
-- Calm light and dark themes that follow `prefers-color-scheme`
-- Designed to work well from a narrow phone screen up to a desktop
+- Pomodoro-style focus and break timer
+- Customizable focus, short break, and long break durations
+- Start, pause, and reset timer controls
+- Automatic long breaks after a configurable number of focus sessions
+- Daily completed focus session tracking
+- Add, edit, complete, and delete tasks
+- Clear completed tasks
+- Audio notification when a timer ends
+- Keyboard shortcuts for timer controls
+- Automatic light and dark themes based on system preferences
+- Persistent tasks, timer state, and preferences
+- Responsive layout
 
-## Run locally
+## Technologies
 
-You need Node.js 20 or later.
+- HTML5
+- CSS3
+- TypeScript
+- Vite
+- Web Storage API (localStorage)
+- Web Audio API
+- SVG
+- Vitest
+- GitHub Actions
+- GitHub Pages
+
+## Technical Implementation
+
+The timer uses timestamp-based calculations instead of relying solely on interval-based countdowns. This helps maintain timer accuracy when the browser tab is inactive or the page is reloaded during a session.
+
+The application uses TypeScript to manage timer logic, application state, task management, and dynamic interface updates.
+
+Audio notifications are generated programmatically using the Web Audio API. Application data and user preferences are stored locally without requiring a backend or external database.
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 22.12 or newer within a supported release
+- npm
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/kamillaka/focus-planner.git
+cd focus-planner
+```
+
+Install dependencies:
 
 ```bash
 npm install
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-Then open the URL Vite prints (usually `http://localhost:5173/focus-planner/`).
+Open the local URL displayed in the terminal.
 
-Other scripts:
+### Production Build
 
 ```bash
-npm run test      # unit tests for timer math, validation and storage parsing
-npm run build     # typecheck and production build
-npm run preview   # serve the production build locally
+npm run build
 ```
 
-The preview server also uses the `/focus-planner/` base path.
+Preview the production build:
 
-## GitHub Pages
+```bash
+npm run preview
+```
 
-The project is set up for GitHub Pages at `/focus-planner/`. After Pages is enabled (Settings → Pages → Source: GitHub Actions), pushes to `main` build the site and deploy it.
+## Testing
 
-This repository is private. GitHub Pages for private repositories requires a paid GitHub plan. The repository visibility is left unchanged.
+The project uses Vitest for unit testing. Tests cover timer calculations, input validation, and storage parsing.
 
-A ready-to-use workflow is in `docs/deploy-workflow.yml`. It could not be added under `.github/workflows/` from this environment, because the GitHub token lacks the `workflow` scope. To enable Pages later, copy that file to `.github/workflows/deploy.yml` (or paste it in the Actions tab), then set Settings → Pages → Source to GitHub Actions.
+Run the tests:
+
+```bash
+npm test
+```
+
+## Keyboard Shortcuts
+
+| Shortcut | Action |
+|----------|--------|
+| Space | Start or pause the timer |
+| R | Reset the timer |
+
+Keyboard shortcuts are disabled while typing in input fields.
+
+## Deployment
+
+The application is hosted on GitHub Pages. GitHub Actions automatically builds and deploys the application when changes are pushed to the main branch.
+
+## Data Storage
+
+Tasks, timer state, and preferences are stored locally in the user's browser using localStorage.
+
+Clearing browser storage will remove the saved data.
+
+## Future Improvements
+
+- Weekly and monthly productivity statistics
+- Task categories and priorities
+- Custom notification sounds
+- Additional theme customization
+- Focus session history
+- Calendar integration
