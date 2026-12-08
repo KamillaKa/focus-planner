@@ -60,6 +60,9 @@ const startPauseBtn = element("#start-pause", HTMLButtonElement);
 const resetBtn = element("#reset", HTMLButtonElement);
 const hardResetBtn = element("#hard-reset", HTMLButtonElement);
 const newSessionDialog = element("#new-session-dialog", HTMLDialogElement);
+const phaseCompleteDialog = element("#phase-complete-dialog", HTMLDialogElement);
+const phaseCompleteHeading = element("#phase-complete-heading", HTMLElement);
+const phaseCompleteDescription = element("#phase-complete-description", HTMLElement);
 const timerPanel = element(".timer-panel", HTMLElement);
 const progressRing = element(".dial-progress", SVGGeometryElement);
 const statusRegion = element("#timer-status", HTMLElement);
@@ -78,17 +81,20 @@ let timer: TimerState = loaded.timer;
 let tasks: Task[] = loaded.tasks;
 let editingId: string | null = null;
 let lastAnnouncedKey = "";
+let completionDialogTimeout: number | null = null;
 
 const restored = tick(timer, settings, Date.now());
 timer = restored.state;
-if (restored.completed) {
-  announce(completionMessage(timer), true);
-}
+const restoredCompletion = restored.completed ? timer : null;
+phaseCompleteDialog.addEventListener("close", continueTimerAfterCompletion);
 
 syncSettingsForm();
 renderTimer();
 renderTasks();
 persist();
+if (restoredCompletion) {
+  showPhaseCompleteDialog(restoredCompletion);
+}
 
 startPauseBtn.addEventListener("click", () => {
   unlockAudio();
@@ -267,14 +273,51 @@ function hardReset(): void {
 }
 
 function advance(): void {
+  if (newSessionDialog.open || phaseCompleteDialog.open) {
+    return;
+  }
   const result = tick(timer, settings, Date.now());
   timer = result.state;
   if (result.completed) {
     playChime();
-    announce(completionMessage(timer), true);
+    showPhaseCompleteDialog(timer);
     persist();
   }
   renderTimer();
+}
+
+function showPhaseCompleteDialog(completedTimer: TimerState): void {
+  if (completedTimer.phase === "focus") {
+    phaseCompleteHeading.textContent = "Hey, break is over!";
+    phaseCompleteDescription.textContent = "Time to focus!";
+  } else if (completedTimer.completedFocusToday === 1) {
+    phaseCompleteHeading.textContent = "Congratulations!";
+    phaseCompleteDescription.textContent =
+      "You completed your first focus session. Now it’s time for a break.";
+  } else {
+    phaseCompleteHeading.textContent = "Focus session complete!";
+    phaseCompleteDescription.textContent = "Now it’s time for a break.";
+  }
+
+  if (!phaseCompleteDialog.open) {
+    phaseCompleteDialog.showModal();
+  }
+  if (completionDialogTimeout !== null) {
+    window.clearTimeout(completionDialogTimeout);
+  }
+  completionDialogTimeout = window.setTimeout(() => {
+    phaseCompleteDialog.close();
+  }, 5000);
+}
+
+function continueTimerAfterCompletion(): void {
+  if (completionDialogTimeout !== null) {
+    window.clearTimeout(completionDialogTimeout);
+    completionDialogTimeout = null;
+  }
+  timer = startTimer(timer, Date.now());
+  renderTimer();
+  persist();
 }
 
 function submitNewTask(): void {
@@ -478,14 +521,6 @@ function sessionCopy(count: number): string {
     return "1 focus session completed today.";
   }
   return `${count} focus sessions completed today.`;
-}
-
-function completionMessage(next: TimerState): string {
-  if (next.phase === "focus") {
-    return `Break finished. Ready for a focus session of ${spokenTime(next.remainingMs)}.`;
-  }
-  const kind = next.phase === "longBreak" ? "a long break" : "a short break";
-  return `Focus session complete. Time for ${kind} of ${spokenTime(next.remainingMs)}.`;
 }
 
 function spokenTime(ms: number): string {

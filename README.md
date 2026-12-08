@@ -11,7 +11,9 @@ A productivity web application designed to support concentration, time managemen
 - Pomodoro-style focus and break timer
 - Customizable focus, short break, and long break durations
 - Start, pause, reset-current-phase, and hard-reset timer controls
+- Automatic transitions between focus and break sessions
 - Automatic long breaks after a configurable number of focus sessions
+- Focus and break completion dialogs that continue after confirmation or five seconds
 - Daily completed focus session tracking
 - Add, edit, complete, and delete tasks
 - Clear completed tasks
