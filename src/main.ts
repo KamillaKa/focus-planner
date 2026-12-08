@@ -13,6 +13,7 @@ import { loadState, saveState } from "./storage.ts";
 import {
   applySettingsToIdle,
   formatTime,
+  hardResetTimer,
   parseSettingInput,
   pauseTimer,
   phaseLabel,
@@ -57,6 +58,8 @@ const phaseEl = element("#phase", HTMLElement);
 const sessionsEl = element("#sessions", HTMLElement);
 const startPauseBtn = element("#start-pause", HTMLButtonElement);
 const resetBtn = element("#reset", HTMLButtonElement);
+const hardResetBtn = element("#hard-reset", HTMLButtonElement);
+const newSessionDialog = element("#new-session-dialog", HTMLDialogElement);
 const timerPanel = element(".timer-panel", HTMLElement);
 const progressRing = element(".dial-progress", SVGGeometryElement);
 const statusRegion = element("#timer-status", HTMLElement);
@@ -92,6 +95,15 @@ startPauseBtn.addEventListener("click", () => {
   toggleRunning();
 });
 resetBtn.addEventListener("click", () => reset());
+hardResetBtn.addEventListener("click", () => {
+  newSessionDialog.returnValue = "";
+  newSessionDialog.showModal();
+});
+newSessionDialog.addEventListener("close", () => {
+  if (newSessionDialog.returnValue === "start-fresh") {
+    hardReset();
+  }
+});
 taskForm.addEventListener("submit", (event) => {
   event.preventDefault();
   submitNewTask();
@@ -195,7 +207,7 @@ for (const key of keysOf(settingFields)) {
 }
 
 document.addEventListener("keydown", (event) => {
-  if (isTypingTarget(event.target)) {
+  if (newSessionDialog.open || isTypingTarget(event.target)) {
     return;
   }
   if (event.key === " " || event.code === "Space") {
@@ -241,6 +253,15 @@ function reset(): void {
   const now = Date.now();
   timer = resetTimer(timer, settings, now);
   announce(`Timer reset. ${phaseLabel(timer.phase)}. ${spokenTime(timer.remainingMs)} remaining.`);
+  renderTimer();
+  persist();
+}
+
+function hardReset(): void {
+  timer = hardResetTimer(settings, Date.now());
+  announce(
+    `Timer hard reset. Focus. ${spokenTime(timer.remainingMs)} remaining. Focus sessions completed today: 0.`,
+  );
   renderTimer();
   persist();
 }

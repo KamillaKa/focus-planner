@@ -183,6 +183,13 @@ export function resetTimer(
   };
 }
 
+export function hardResetTimer(
+  settings: TimerSettings,
+  now: number,
+): TimerState {
+  return createTimerState(settings, now);
+}
+
 export function completePhase(
   state: TimerState,
   settings: TimerSettings,

@@ -10,7 +10,7 @@ A productivity web application designed to support concentration, time managemen
 
 - Pomodoro-style focus and break timer
 - Customizable focus, short break, and long break durations
-- Start, pause, and reset timer controls
+- Start, pause, reset-current-phase, and hard-reset timer controls
 - Automatic long breaks after a configurable number of focus sessions
 - Daily completed focus session tracking
 - Add, edit, complete, and delete tasks
@@ -100,6 +100,8 @@ npm test
 |----------|--------|
 | Space | Start or pause the timer |
 | R | Reset the timer |
+
+Use **Hard reset** to return to the beginning of a focus session and clear today’s completed focus count.
 
 Keyboard shortcuts are disabled while typing in input fields.
 

@@ -5,6 +5,7 @@ import {
   createTimerState,
   DEFAULT_SETTINGS,
   formatTime,
+  hardResetTimer,
   localDateKey,
   parseSettingInput,
   pauseTimer,
@@ -94,6 +95,21 @@ describe("start, pause, and reset", () => {
     expect(reset.status).toBe("idle");
     expect(reset.endAt).toBeNull();
     expect(reset.remainingMs).toBe(settings.focusMinutes * 60_000);
+  });
+
+  it("hard reset returns to focus and clears the daily and cycle counts", () => {
+    const now = 10_000;
+    const reset = hardResetTimer(settings, now);
+
+    expect(reset).toEqual({
+      phase: "focus",
+      status: "idle",
+      endAt: null,
+      remainingMs: settings.focusMinutes * 60_000,
+      completedFocusToday: 0,
+      statsDate: localDateKey(now),
+      cycleCount: 0,
+    });
   });
 });
 

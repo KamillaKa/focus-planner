@@ -242,6 +242,92 @@ main {
   font-size: 0.9rem;
 }
 
+.new-session {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+  margin-top: 0.1rem;
+}
+
+.new-session-divider {
+  width: min(100%, 22rem);
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.new-session-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  max-width: 100%;
+  padding: 0.35rem 0.65rem;
+  border: 0;
+  border-radius: 999px;
+  color: var(--ink-muted);
+  background: transparent;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.new-session-button:hover {
+  color: var(--ink);
+  background: var(--focus-soft);
+}
+
+.new-session-button svg {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.confirm-dialog {
+  width: min(28rem, calc(100vw - 2rem));
+  max-width: calc(100vw - 2rem);
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow);
+}
+
+.confirm-dialog::backdrop {
+  background: rgb(25 22 19 / 45%);
+  backdrop-filter: blur(2px);
+}
+
+.confirm-dialog h2 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.confirm-dialog p {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.confirm-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
+}
+
 kbd {
   display: inline-block;
   padding: 0.05rem 0.4rem;
@@ -504,6 +590,20 @@ input[aria-invalid="true"] {
   .task-actions {
     grid-column: 2;
     justify-content: flex-start;
+  }
+}
+
+@media (max-width: 24rem) {
+  .confirm-dialog {
+    padding: 1.25rem;
+  }
+
+  .confirm-dialog-actions {
+    flex-direction: column-reverse;
+  }
+
+  .confirm-dialog-actions .btn {
+    width: 100%;
   }
 }
 

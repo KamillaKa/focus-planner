@@ -44,9 +44,40 @@
 
         <p class="shortcuts">
           <kbd>Space</kbd> starts or pauses.
-          <kbd>R</kbd> resets.
+          <kbd>R</kbd> resets the current phase.
         </p>
+
+        <div class="new-session">
+          <hr class="new-session-divider" />
+          <button type="button" class="new-session-button" id="hard-reset">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M3 12a9 9 0 1 0 2.64-6.36L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span>Start a new session</span>
+          </button>
+        </div>
       </section>
+
+      <dialog
+        class="confirm-dialog"
+        id="new-session-dialog"
+        aria-labelledby="new-session-heading"
+        aria-describedby="new-session-description"
+      >
+        <h2 id="new-session-heading">Start a new focus cycle?</h2>
+        <p id="new-session-description">
+          Are you sure you want to start a new focus cycle? Your current timer and focus cycle progress will be reset.
+        </p>
+        <form method="dialog" class="confirm-dialog-actions">
+          <button type="submit" class="btn btn-secondary" value="cancel" autofocus>
+            Cancel
+          </button>
+          <button type="submit" class="btn btn-primary" value="start-fresh">
+            Start fresh
+          </button>
+        </form>
+      </dialog>
 
       <section class="tasks-panel" aria-labelledby="tasks-heading">
         <h2 id="tasks-heading">Today’s tasks</h2>
